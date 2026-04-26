@@ -1,0 +1,33 @@
+public class Task4 {
+
+    //===================================TASK#4===================================
+    // This method takes only 3 parameters
+    // 1st one is root of the given tree
+    // 2nd one is there to help you count the levels
+    // 3rd one is the level TILL which you need to swap childs
+    // All the changes will happen in-place
+    // This method doesn't return anything
+    // You can use extra helper private static methods as per need
+    public static void swapChild(BTNode root,int lvl,int M){
+        swapChildHelper(root,lvl,M);
+    }
+    private static BTNode swapChildHelper( BTNode root, int lvl, int M ){
+        if(root==null){
+            return null;
+        }
+        if(lvl>M){
+            return root;
+        }
+        if(lvl==M){
+            root.left=swapChildHelper(root.left,lvl+1,M);
+            root.right=swapChildHelper(root.right,lvl+1,M);
+            return root;
+        }
+        else {
+            BTNode temp = root.left;
+            root.left = swapChildHelper(root.right, lvl + 1, M);
+            root.right = swapChildHelper(temp, lvl + 1, M);
+            return root;
+        }
+    }//============================================================================
+}
